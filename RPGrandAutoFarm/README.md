@@ -1,19 +1,27 @@
-# RP Grand Auto Farm — Android prototype 0.1
+# RP Grand Auto Farm — Android test overlay 0.2
 
-This is an Android Studio source project, not an installable APK. It targets Android 11+ and uses an AccessibilityService for screenshots and touch gestures.
+This is an experimental Android AccessibilityService prototype for the mobile game RP Grand (package: com.Grand.Napal).
+
+## Included in 0.2
+- RP Grand-branded launcher dashboard.
+- Accessibility settings shortcut and test-mode toggle.
+- Floating in-game panel with test status, yellow-marker detection status, Start/Stop, and Hide Panel.
+- Experimental yellow-pixel centroid detector and a short horizontal joystick gesture.
 
 ## Important limitations
-- The current detector looks for yellow pixels and estimates their centroid. Yellow HUD elements, lighting, effects, or other objects can cause false detections.
-- The current TEST MODE steering is deliberately limited to a horizontal joystick nudge. It does **not** understand 3D camera yaw, obstacle avoidance, target distance, arrival, or the game's action state. It is not a finished auto-farm and should not be left running unattended.
-- Do not use it if it violates RP Grand's rules or risks your account.
-- Android may block screenshots or gestures in some games. The user must explicitly enable the accessibility service in Android Settings.
+- This is NOT a finished auto-farmer.
+- It does not yet determine 3D distance, camera yaw/depth, obstacle avoidance, whether the character has arrived, or whether the in-game action has completed.
+- It does not yet implement the full repeat cycle of move → confirm arrival → wait ~5 seconds → wait for next target.
+- Yellow HUD elements or environmental effects may cause false detections. The current joystick gesture is only a basic horizontal nudge.
+- Keep the test supervised and stop immediately if movement is incorrect. Do not use it if it violates RP Grand's rules or risks your account.
+- Accessibility access is powerful; enable it only for this app if you trust the build.
 
-## Build
-1. Open this folder in Android Studio (recent version with Android Gradle Plugin 8.7.3 support).
-2. Let Gradle sync, then Build > Build APK(s).
-3. Install the debug APK on your Android phone.
-4. Open the app and enable **RP Grand Auto Farm control** in Accessibility settings.
-5. Return to the app and toggle TEST MODE only for a brief, supervised test.
+## Install
+1. Download the debug APK from the GitHub Actions artifact.
+2. Extract the ZIP and tap app-debug.apk.
+3. If Android blocks it, open the system prompt or Settings search for "Install unknown apps" and allow the app used to open the APK.
+4. Open RP Grand Auto Farm, enable its Accessibility service, then launch RP Grand.
+5. Start with a brief supervised test.
 
-## Next calibration needed
-A reliable version needs a clean gameplay capture with the target marker visible at several positions, plus joystick center/range calibration and a way to recognize the in-game action progress indicator. The present code is only a starting prototype.
+## What is still needed for a reliable farm loop
+A gameplay capture showing the yellow target at multiple screen positions, the exact visual indicator for the 5-second action, and calibration of joystick center/range are needed before implementing safe arrival and repeat-state detection.
